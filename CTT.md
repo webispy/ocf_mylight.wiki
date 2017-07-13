@@ -3,7 +3,7 @@
 
 ## Usage
 ### Select DUT
-- File -> Select DUT -> Check the device in the Devices panel -> Next
+- File -> Select DUT -> Check the device in the 'Devices' panel -> Next
 - -> Choose PICS configuration file -> Next
 - -> Select Testing Profiles (default 'OCF Server') -> Next
 
@@ -13,6 +13,18 @@
 
 ### Result view
 - Options -> Result Viewer
+
+## Modify CTT
+- CTT is located "C:\Program Files (x86)\OCF Certification Test Tool" path.
+- You can modify the test cases through editing Python scripts
+- You should open the editor program(e.g. notepad) with Administrator mode
+
+### Disable secure mode
+- Open "\Configuration\OCF\TestCasesUtils\CT_Configuration.py"
+- Change Line 20: "_secured = True" to "_secured = False"
+
+### Detailed analysis of test cases
+- You can find all the test cases in the "\Configuration\OCF\TestCases" directory.
 
 ## Tips
 - If you want to debug packet dump, please install the Wireshark program. And enable the network trace option in CTT(Options -> Network Trace -> Enable network traces)
