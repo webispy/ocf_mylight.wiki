@@ -1,4 +1,5 @@
 # OCF v1.0.0
+- https://openconnectivity.org/developer/specifications
 
 ## Terminology
 * ACL: Access Control List
