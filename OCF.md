@@ -1,5 +1,4 @@
-OCF 1.1.0
-
+# OCF 1.1.0
 
 ## Core Resources
 - /oic/res (rt=oic.wk.res, if=oic.if.ll) - Default
@@ -33,3 +32,12 @@ OCF 1.1.0
 - /oic/mnt (rt=oic.wk.mnt, if=oic.if.rw) - Maintenance
   - prop: 'fr' (boolean) - Factory_Reset
   - prop: 'rb' (boolean) - Reboot
+
+# OCF SmartHome v1.0.0
+- dmv: ocf.sh.1.0.0
+
+## Light
+- Device Type(rt): oic.d.light
+- Resource name: Binary Switch
+- Resource Type: oic.r.switch.binary (https://www.oneiota.org/revisions/2468)
+  - prop: 'value' (boolean) - Status of the switch
