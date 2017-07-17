@@ -20,6 +20,8 @@
 * wk: Wellknown
 * RAML: RESTful API Modeling Language
 * SSV: String with Space Separated Values
+* BSP: Blank(i.e. space) separated list of values encoded within a string.
+* CSV: Comma separated list of values encoded within a string.
 
 ## Interfaces
 - oic.if.baseline (baseline) - RETRIEVE, UPDATE
