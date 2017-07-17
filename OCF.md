@@ -1,4 +1,4 @@
-# OCF 1.1.0
+# OCF v1.1.0
 
 ## Core Resources
 - /oic/res (rt=oic.wk.res, if=oic.if.ll) - Default
