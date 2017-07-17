@@ -1,4 +1,8 @@
 # OIC v1.1.2
+- OIC v1.1.2 - April 2017
+- OIC v1.1.1 - February 2017
+- OIC v1.1.0 - October 11, 2016
+- OIC v1.0.0 - December 23, 2015
 
 ## URI
 - `oic://<Authority>/<Path>?<Query>`
