@@ -21,3 +21,10 @@
   - Trust root certificate
 - /oic/sec/crl - Certificate Revocation List
 - /oic/sec/svc - Security Services Resource
+
+## Device Ownership Transfer Methods
+- Just-Works Owner Transfer Method
+- Random PIN Based Owner Transfer Method
+- Manufacturer Certificate Based Owner Transfer Method
+- OIC Decentralized Public Key (DECAP) Owner Transfer Method
+- Vendor Specific Owner Transfer Method
