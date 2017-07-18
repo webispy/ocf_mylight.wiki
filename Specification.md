@@ -11,6 +11,8 @@
 * icv: Spec version of the core specification this device is implemented to. (e.g. ocf.1.1.0)
 * dmv: Data Model Version. Spec version of the Resource Specification to which this device data model is implemented. (e.g. ocf.res.1.0.0, ocf.sh.1.0.0)
 * OTM: Ownership Transfer Methods
+* doxm: Device Owner Transfer Method
+* OBT: Onboarding Tool
 * RD: Resource Directory
 * CTT: Certification Test Tool
 * PICS:
