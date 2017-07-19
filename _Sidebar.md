@@ -3,6 +3,7 @@
   * [OCF](OCF)
   * [OIC](OIC)
 * [Certification Test Tool](CTT)
+* [IoTivity](IoTivity)
 
 ##### External links
 * [OCF Specifications](https://workspace.openconnectivity.org/kws/specifications/)
