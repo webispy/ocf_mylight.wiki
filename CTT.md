@@ -29,3 +29,8 @@
 ## Tips
 - If you want to debug packet dump, please install the Wireshark program. And enable the network trace option in CTT(Options -> Network Trace -> Enable network traces)
 
+## Bugs
+### 1.5
+### 1.4.0.0
+- oic.wk.mnt required interfaces: ['oic.if.baseline', 'oic.if.r'] error report.
+  - In the OIC Core Spec v1.1.2, 'oic.if.rw' is correct.
