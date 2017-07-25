@@ -2,7 +2,7 @@
 * [Specification](Specification)
   * [OCF](OCF)
   * [OIC](OIC)
-* [Certification Test Tool](CTT)
+* [Conformance Test Tool](CTT)
 * [IoTivity](IoTivity)
 
 ##### External links
