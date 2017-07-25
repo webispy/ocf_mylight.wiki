@@ -1,3 +1,8 @@
+## Terminology
+- CTT: Conformance Test Tool
+- IUT: Implementation Under Test
+- PICS: Protocol Implementation Conformance Statement
+
 ## Install
 - WinPcap (>4.1.0.2001) required. (https://www.winpcap.org/install/default.htm)
 
