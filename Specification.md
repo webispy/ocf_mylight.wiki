@@ -14,8 +14,6 @@
 * doxm: Device Owner Transfer Method
 * OBT: Onboarding Tool
 * RD: Resource Directory
-* CTT: Certification Test Tool
-* PICS:
 * rt: Resource Type
 * if: Interface
 * di: Device ID
