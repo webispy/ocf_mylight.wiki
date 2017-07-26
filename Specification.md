@@ -46,3 +46,21 @@
 - KeepAlive
   - '/oic/ping' (rt=oic.wk.ping, if=oic.if.rw) - Ping
     - prop: 'in' (integer) - Interval
+
+## Versioning
+- OIC 1.1 Client <-- OK --> OIC 1.1 Server
+  - GET /oic/res with application/cbor
+  - Response /oic/res per OIC 1.1
+- OIC 1.1 Clinet <-- OK --> OCF 1.0 Server
+  - GET /oic/res with application/cbor
+  - Response /oic/res per OIC 1.1
+- OCF 1.0 Client <-- OK --> OCF 1.0 Server
+  - GET /oic/res with application/vnd.ocf+cbor
+  - Response /oic/res per OCF 1.0
+- retry with fallback case
+  - Try 1) OCF 1.0 Client <--> OIC 1.1 Server
+    - GET /oic/res with application/vnd.ocf+cbor
+    - Response with error
+  - Try 2) OCF 1.0 Client <--> OIC 1.1 Server
+    - GET /oic/res with application/cbor
+    - Response with OIC 1.1
