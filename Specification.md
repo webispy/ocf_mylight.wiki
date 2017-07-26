@@ -16,6 +16,10 @@
 * RD: Resource Directory
 * rt: Resource Type
 * if: Interface
+* p: Policy
+* bm: bitmask corresponds to a specific Policyt rule.
+  * Bit 0 (discoverable flag)
+  * Bit 1 (observable flag)
 * di: Device ID
 * wk: Wellknown
 * RAML: RESTful API Modeling Language
