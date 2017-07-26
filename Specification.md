@@ -48,19 +48,59 @@
     - prop: 'in' (integer) - Interval
 
 ## Versioning
-- OIC 1.1 Client <-- OK --> OIC 1.1 Server
+- Versioning is implemented through the "CoAP Options"
+- CoAP Content-Formats ([RFC7252 Section 12.3 Table 9](https://tools.ietf.org/html/rfc7252#section-12.3))
+  - ID 0: text/plain
+  - ID 50: application/json
+  - ID 60: application/cbor
+  - ID 10000: application/vnd.ocf+cbor
+  - Content-Format ID policy ([RFC7252 Section 12.3 Table 10](https://tools.ietf.org/html/rfc7252#section-12.3))
+    - 0~255: Expert Review
+    - 256~9999: IETF Review or IESG Approval
+    - 10000~64999: First Come First Served
+    - 65000~65535: Experimental use (no operational use)
+- CoAP Option Numbers ([RFC7252 Section 5.10 Table 4](https://tools.ietf.org/html/rfc7252#section-5.10))
+  - Number 12: "Content-Format", Format=uint, Length=2bytes
+  - Number 17: "Accept", Format=uint, Length=2bytes
+  - Number 2049: "Accept Version", Format=uint, Length=2bytes
+  - Number 2053: "Content-Format Version", Format=uint, Length=2bytes
+  - Option Number policy ([RFC7252 Section 12.2 Table 8](https://tools.ietf.org/html/rfc7252#section-12.2))
+    - 0~255: IETF Review or IESG Approval
+    - 256~2047: Specification Required
+    - 2048~64999: Expert Review
+    - 65000~65535: Experimental use (no operational use)
+    - Odd numbers indicate a critical option, while even numbers indicate an elective option.
+- Version Representation (uint, Length=2bytes(16bits))
+  - Major:Minor:Sub = 5:5:6
+  - OCF 1.0.0 = 0b00001 00000 000000 = 0x0800 = 2048
+  - OCF 1.1.0 = 0b00001 00001 000000 = 0x0840 = 2112
+### Use case
+- OK: OIC 1.1 Client <----> OIC 1.1 Server
   - GET /oic/res with application/cbor
+    - Accept (17) = 60
   - Response /oic/res per OIC 1.1
-- OIC 1.1 Clinet <-- OK --> OCF 1.0 Server
+    - Content-Format (12) = 60 
+- OK: OIC 1.1 Clinet <----> OCF 1.0 Server
   - GET /oic/res with application/cbor
+    - Accept (17) = 60
   - Response /oic/res per OIC 1.1
-- OCF 1.0 Client <-- OK --> OCF 1.0 Server
+    - Content-Format (12) = 60 
+- OK: OCF 1.0 Client <----> OCF 1.0 Server
   - GET /oic/res with application/vnd.ocf+cbor
+    - Accept (17) = 10000
+    - Accept-Version (2049) = 2048 (OCF 1.0.0)
   - Response /oic/res per OCF 1.0
+    - Content-Format (12) = 10000
+    - Content-Format Version (2053) = 2048 (OCF 1.0.0)
 - retry with fallback case
-  - Try 1) OCF 1.0 Client <--> OIC 1.1 Server
+  - Try 1) OCF 1.0 Client <----> OIC 1.1 Server
     - GET /oic/res with application/vnd.ocf+cbor
+      - Accept (17) = 10000
+      - Accept-Version (2049) = 2048 (OCF 1.0.0)
     - Response with error
-  - Try 2) OCF 1.0 Client <--> OIC 1.1 Server
+      - (error code ???)
+  - Try 2) OCF 1.0 Client <----> OIC 1.1 Server
     - GET /oic/res with application/cbor
+      - Accept (17) = 60
     - Response with OIC 1.1
+      - Content-Format (12) = 60 
